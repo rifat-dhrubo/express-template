@@ -17,7 +17,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-Server starts on `http://localhost:3000` by default.
+Server starts on `http://localhost:8000` by default.
 
 ## Scripts
 
@@ -29,11 +29,27 @@ Server starts on `http://localhost:3000` by default.
 - `pnpm format` - run Prettier write
 - `pnpm format:check` - run Prettier check
 - `pnpm typecheck` - TypeScript check only
+- `pnpm commit` - interactive conventional commit
+
+## Git Hooks
+
+- `pre-commit`: runs `lint-staged` on staged files (`eslint --fix` + `prettier --write`)
+- `commit-msg`: enforces strict Conventional Commits via `commitlint`
+- `pre-push`: runs `pnpm typecheck`
+
+Use `pnpm commit` to create Conventional Commits with Commitizen.
 
 ## Routes
 
 - `GET /health` - infra health endpoint
 - `GET /api/v1/example/greet?name=Rifat` - sample validated endpoint
+
+## API Docs
+
+- `GET /openapi.json` - OpenAPI 3.0.3 spec
+- `GET /docs` - Swagger UI
+
+Docs are public by default and controlled by `OPENAPI_PUBLIC=true`.
 
 ## Folder Structure
 
