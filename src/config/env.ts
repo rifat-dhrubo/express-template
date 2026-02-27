@@ -5,7 +5,11 @@ config();
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(8000)
+  PORT: z.coerce.number().int().positive().default(8000),
+  OPENAPI_PUBLIC: z
+    .enum(['true', 'false'])
+    .default('true')
+    .transform((value) => value === 'true')
 });
 
 const parsed = envSchema.safeParse(process.env);
